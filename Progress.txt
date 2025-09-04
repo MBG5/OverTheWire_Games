@@ -1,31 +1,71 @@
 The Steps I took to complete each level =
 
-Level0 = ssh -p 2220 bandit0@bandit.labs.overthewire.org
+start = ssh -p 2220 bandit0@bandit.labs.overthewire.org
 
-Level1 = ls -> cat readme.txt
+Level0 = ls -> cat readme.txt
 
-level2 = ls -> cat ./-
+level01= ls -> cat ./-
 
-level3 = ls -> cat ./--spaces\ in\ this\ filename-- 
+level02= ls -> cat ./--spaces\ in\ this\ filename-- 
 
-level4 = ls -> cd inhere -> ls -a -> cat ...Hiding-From-You
+level03 = ls -> cd inhere -> ls -a -> cat ...Hiding-From-You
 
-level5 = ls -> cd inhere -> file ./* -> cat ./-file07
+level04 = ls -> cd inhere -> file ./* -> cat ./-file07
 
-level6 = ls -> cd inhere -> ls -> find ./ -type f -readable -size 1033c ! -executable -> cat ./maybehere07/.file2
+level05 = ls -> cd inhere -> ls -> find ./ -type f -readable -size 1033c ! -executable -> cat ./maybehere07/.file2
 
-level7 = find / -type f -size 33c -user bandit7 -group bandit6 2>/dev/null -> cat /var/lib/dpkg/info/bandit7.password
+level06 = find / -type f -size 33c -user bandit7 -group bandit6 2>/dev/null -> cat /var/lib/dpkg/info/bandit7.password
 
-level8 = ls -> cat data.txt -> grep millionth data.txt
+level07 = ls -> cat data.txt -> grep millionth data.txt
 
-level9 = ls -> cat data.txt|sort|uniq -u
+level08 = ls -> cat data.txt|sort|uniq -u
 
-level10 = ls -> cat data.txt -> strings data.txt|grep "=="
+level09 = ls -> cat data.txt -> strings data.txt|grep "=="
 
-level11 = ls -> base64 -d data.txt
+level10 = ls -> base64 -d data.txt
 
-level12 = ls -> cat data.txt|tr  A-za-z N-ZA-Mn-za-m
+level11 = ls -> cat data.txt|tr  A-za-z N-ZA-Mn-za-m
 
-level13 = 
+level13 = mktemp -d
+cp data.txt /tmp/tmp.k9cAYMzbGJ ->
+cd /tmp/tmp.k9cAYMzbGJ  ->
+xxd -r data.txt > data.bin  ->
+file data.bin  ->
+mv data.bin data.gz  ->
+gunzip data.gz   ->
+mv data.gz data.bin   ->
+mv data data.bin   ->
+file data.bin   ->
+mv data.bin data.bz2   ->
+bunzip2 data.bz2   ->
+mv data data.bin   ->
+file data.bin   ->
+mv data.bin data.gz   ->
+gunzip data.gz   ->
+mv data data.bin   ->
+file data.bin   ->
+mv data.bin data.tar   ->
+tar -xvf data.tar   ->
+mv data5.bin data.bin   ->
+file data.bin   ->
+mv data.bin data.tar   ->
+tar -xvf data.tar   ->
+mv data6.bin data.bin   ->
+file data.bin    ->
+mv data.bin data.bz2   ->
+bunzip2 data.bz2   ->
+mv data data.bin   ->
+file data.bin   ->
+mv data.bin data.tar   ->
+tar -xvf data.tar   ->
+mv data8.bin data.bin   ->
+file data.bin   ->
+mv data.bin data.gz   ->
+gunzip data.gz   ->
+mv data data.bin   ->
+file data.bin   ->
+cat data.bin
+
+level14: ssh -p 2220 bandit14@localhost -i sshkey.private
 
 
